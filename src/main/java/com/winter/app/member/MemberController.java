@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/member/**")
+@RequestMapping("/member")
 @AllArgsConstructor
 @CrossOrigin(origins = "*")
 public class MemberController {

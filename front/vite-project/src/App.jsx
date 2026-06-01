@@ -237,15 +237,15 @@ function App() {
           {/* Notice Routes (separate URL endpoints) */}
           <Route 
             path="/notice" 
-            element={<NoticeList notices={notices} user={user} />} 
+            element={user ? <NoticeList notices={notices} user={user} /> : <Navigate to="/member/login" replace />} 
           />
           <Route 
             path="/notice/detail/:id" 
-            element={<NoticeDetail notices={notices} user={user} onDeleteNotice={handleDeleteNotice} />} 
+            element={user ? <NoticeDetail notices={notices} user={user} onDeleteNotice={handleDeleteNotice} /> : <Navigate to="/member/login" replace />} 
           />
           <Route 
             path="/notice/write" 
-            element={<NoticeWrite user={user} onAddNotice={handleAddNotice} />} 
+            element={user ? <NoticeWrite user={user} onAddNotice={handleAddNotice} /> : <Navigate to="/member/login" replace />} 
           />
           
           {/* Q&A Routes (separate URL endpoints) */}

@@ -49,6 +49,8 @@ public class JwtLoginFilter extends UsernamePasswordAuthenticationFilter {
         String accessToken = jwtTokenManager.createAccessToken(authResult);
         String refreshToken = jwtTokenManager.createRefreshToken(authResult);
 
+        MemberDTO memberDTO = (MemberDTO) authResult.getPrincipal();
+
         //응답 헤더 설정 및 바디 설정
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
@@ -58,6 +60,9 @@ public class JwtLoginFilter extends UsernamePasswordAuthenticationFilter {
         Map<String, Object> map = new HashMap<>();
         map.put("accessToken", accessToken);
         map.put("refreshToken", refreshToken);
+        map.put("username", memberDTO.getUsername());
+        map.put("name", memberDTO.getName());
+        map.put("email", memberDTO.getEmail());
 
         //응답 전송
         response.getWriter().write(objectMapper.writeValueAsString(map));
