@@ -1,0 +1,537 @@
+/* Member.css - Premium Membership and My Page Styles */
+
+.member-page {
+  padding-top: 64px;
+  padding-bottom: 120px;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 280px);
+}
+
+/* Card container */
+.member-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 56px 48px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.signup-card {
+  max-width: 620px;
+}
+
+.card-header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border-radius: 50%;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(194, 125, 56, 0.08);
+}
+
+.member-card h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.card-desc {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+/* Form layouts */
+.member-form {
+  text-align: left;
+}
+
+.form-grid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 500px) {
+  .form-grid-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.input-with-icon {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+  transition: var(--transition-fast);
+}
+
+.input-with-icon .form-input {
+  padding-left: 50px;
+}
+
+.input-with-icon .form-input:focus + .input-icon {
+  color: var(--primary);
+}
+
+.form-input-help {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: -4px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+/* Block Button */
+.btn-block {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 16px;
+  border-radius: var(--radius-md);
+}
+
+/* Error details */
+.error-alert {
+  background-color: #fff5f5;
+  border: 1.5px solid #fed7d7;
+  color: #c53030;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.warning-icon {
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+/* Allergy Selection Buttons */
+.allergy-selection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (max-width: 450px) {
+  .allergy-selection-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.allergy-btn {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  color: var(--text-secondary);
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: var(--transition-fast);
+}
+
+.allergy-btn:hover {
+  background-color: var(--secondary);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.allergy-btn.active {
+  background-color: #fef3c7;
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.1);
+}
+
+.member-card-footer {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1.5px solid var(--border-light);
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.footer-link {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+  color: var(--primary-hover);
+}
+
+.test-accounts-info {
+  margin-top: 32px;
+  padding: 16px 20px;
+  background-color: var(--secondary);
+  border: 1.5px dashed var(--border-light);
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  text-align: left;
+  line-height: 1.6;
+}
+
+.test-accounts-info p {
+  margin-bottom: 6px;
+}
+
+.test-accounts-info p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* -------------------------------------------------------------
+ * MY PAGE LAYOUT
+ * ------------------------------------------------------------- */
+.mypage-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 40px;
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .mypage-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Left Profile Box */
+.profile-section-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: fit-content;
+  transition: var(--transition);
+}
+
+.profile-section-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.profile-user-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-light) 0%, #fbe7d1 100%);
+  color: var(--primary-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 20px rgba(194, 125, 56, 0.12);
+  border: 2px solid #ffffff;
+}
+
+.profile-username-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.profile-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.profile-role-badge {
+  font-size: 11px;
+  font-weight: 700;
+  background-color: #2b2520;
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+
+.profile-email {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.profile-phone {
+  font-size: 13.5px;
+  color: var(--text-light);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.profile-divider-line {
+  width: 100%;
+  border: none;
+  border-top: 1.5px solid var(--border-light);
+  margin: 10px 0 24px;
+}
+
+/* Membership grade status */
+.membership-grade-card {
+  width: 100%;
+  background: linear-gradient(135deg, var(--secondary) 0%, #fbeee3 100%);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: left;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.grade-card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.grade-heart {
+  color: var(--primary);
+}
+
+.membership-grade-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary-hover);
+  display: block;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.grade-benefit {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Allergy Summary Box */
+.allergy-summary-box {
+  width: 100%;
+  text-align: left;
+}
+
+.allergy-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.shield-icon {
+  color: #059669;
+}
+
+.allergy-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.allergy-badge-item {
+  font-size: 12.5px;
+  font-weight: 600;
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1.5px solid #a7f3d0;
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+
+.no-allergy-text {
+  font-size: 13px;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* Right Content Area */
+.mypage-content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.mypage-section-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.mypage-section-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.section-title-mypage {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-primary);
+  border-bottom: 2.5px solid var(--primary-light);
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+  letter-spacing: -0.5px;
+}
+
+/* Order item card */
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.order-item-card {
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background-color: #faf9f6;
+  transition: var(--transition-fast);
+}
+
+.order-item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.order-item-header {
+  background-color: var(--secondary);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid var(--border-light);
+}
+
+.order-id-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.order-status-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 6px;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.order-status-tag.waiting {
+  background: linear-gradient(135deg, var(--accent) 0%, #d97706 100%);
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.2);
+}
+
+.order-status-tag.received {
+  background-color: var(--text-light);
+}
+
+.order-item-details {
+  padding: 24px;
+}
+
+.order-title-text {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.order-time-text {
+  font-size: 13.5px;
+  color: var(--text-light);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.order-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1.5px dashed var(--border-light);
+  padding-top: 16px;
+}
+
+.order-price-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.order-price-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-hover);
+}
+
+/* Full-page Member Form Layout */
+.member-write-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 56px;
+  box-shadow: var(--shadow-lg);
+  text-align: left;
+  max-width: 800px;
+  margin: 0 auto;
+}

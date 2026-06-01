@@ -1,0 +1,198 @@
+/* Footer.css - Deep Espresso/Warm Cocoa Footer Styles */
+
+.footer {
+  background-color: #2b2520; /* Deep espresso */
+  color: #ece3db;            /* Soft warm flour text */
+  padding: 60px 0 0 0;
+  margin-top: auto;          /* Push to bottom of page */
+  border-top: 2px solid #3d352e;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+}
+
+.footer-title {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.footer-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background-color: var(--primary);
+}
+
+/* Brand Column */
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-logo-icon {
+  color: var(--primary);
+}
+
+.footer-logo-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.footer-desc {
+  font-size: 14px;
+  color: #9c8e87;
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.social-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #3d352e;
+  color: #ece3db;
+  transition: var(--transition-fast);
+}
+
+.social-icon-btn:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Info Column */
+.info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  color: #bfaea5;
+}
+
+.info-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.info-icon-top {
+  color: var(--primary);
+  align-self: flex-start;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* Hours Column */
+.hours-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.hours-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hours-list .day {
+  color: #bfaea5;
+  font-weight: 500;
+}
+
+.hours-list .day-highlight {
+  color: #f7d2aa; /* Soft highlight for baking time */
+  font-weight: 600;
+}
+
+.hours-list .day-closed {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.hours-list .time {
+  color: #ece3db;
+  font-size: 13px;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  background-color: #1e1a17;
+  padding: 24px 0;
+  border-top: 1px solid #2b2520;
+}
+
+.footer-bottom-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #70635c;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-bottom-links a:hover {
+  color: #ece3db;
+}
+
+/* Responsiveness */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-bottom-container {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}

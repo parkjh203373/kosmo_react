@@ -1,0 +1,511 @@
+/* Home.css - Premium Landing Page Styles */
+
+.home-page {
+  width: 100%;
+}
+
+/* Hero Section - Viewport Floating Frame */
+.hero-section {
+  position: relative;
+  height: 640px;
+  background-image: url('/images/milk_bread.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  margin: 40px auto 100px;
+  max-width: 1200px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+}
+
+.hero-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(43, 37, 32, 0.9) 0%, rgba(43, 37, 32, 0.5) 50%, rgba(43, 37, 32, 0.2) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+  margin-left: 60px;
+  text-align: left;
+  animation: slideInFromLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-section {
+    margin: 20px;
+    height: 500px;
+  }
+  .hero-content {
+    margin-left: 20px;
+    max-width: 90%;
+  }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(194, 125, 56, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--accent);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 28px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-title {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  color: #ffffff;
+  letter-spacing: -2px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+  font-size: 19px;
+  color: #f5eee6;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  font-weight: 400;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.text-white-btn {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.text-white-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  border-color: #ffffff !important;
+  transform: translateY(-3px);
+}
+
+/* Section Header Styles */
+.section-header {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 64px;
+}
+
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+  border-bottom: 1.5px solid var(--border-light);
+  padding-bottom: 20px;
+}
+
+.section-header-left {
+  text-align: left;
+}
+
+.section-tag {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  letter-spacing: -0.8px;
+}
+
+.section-desc {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Philosophy Section */
+.philosophy-section {
+  margin-bottom: 120px;
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.philosophy-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 48px 36px;
+  text-align: center;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.philosophy-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.philosophy-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+
+.philosophy-card:hover::after {
+  opacity: 1;
+}
+
+.icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  margin-bottom: 28px;
+  transition: var(--transition);
+  box-shadow: 0 4px 10px rgba(194, 125, 56, 0.05);
+}
+
+.philosophy-card:hover .icon-wrapper {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  color: #ffffff;
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: var(--shadow-glow);
+}
+
+.philosophy-card h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.philosophy-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Signature Section */
+.signature-section {
+  background-color: var(--secondary);
+  padding: 100px 0;
+  margin-bottom: 120px;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.view-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--primary);
+  padding: 10px 22px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.view-more-link:hover {
+  color: var(--text-white);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  border-color: transparent;
+  transform: translateY(-2px) translateX(4px);
+  box-shadow: var(--shadow-glow);
+}
+
+.signature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+/* Timetable Section */
+.timetable-section {
+  margin-bottom: 120px;
+}
+
+.timetable-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 56px;
+  box-shadow: var(--shadow-md);
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timetable-card::before {
+  content: '';
+  position: absolute;
+  left: 102px;
+  top: 76px;
+  bottom: 76px;
+  width: 2px;
+  background-color: var(--border-light);
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .timetable-card::before {
+    display: none;
+  }
+}
+
+.timetable-row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 32px 0;
+  border-bottom: 1px dashed var(--border-light);
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+
+.timetable-row:first-child {
+  padding-top: 0;
+}
+
+.timetable-row:nth-last-child(2) {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.time-badge {
+  background: linear-gradient(135deg, var(--primary-light) 0%, #fbe9d6 100%);
+  color: var(--primary-hover);
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  min-width: 100px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(194, 125, 56, 0.08);
+  border: 1.5px solid hsla(var(--primary-hue), 64%, 48%, 0.1);
+}
+
+.timetable-info h4 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.timetable-info p {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.timetable-tip {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 32px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Board Summary Section */
+.board-summary-section {
+  background-color: hsl(var(--primary-hue), 40%, 95%);
+  padding: 100px 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.board-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.summary-box {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  transition: var(--transition);
+}
+
+.summary-box:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  border-bottom: 2.5px solid var(--primary-light);
+  padding-bottom: 16px;
+}
+
+.summary-header h3 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.btn-icon-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transition: var(--transition-fast);
+}
+
+.btn-icon-link:hover {
+  color: var(--primary);
+  transform: translateX(2px);
+}
+
+.summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  padding: 6px 0;
+  transition: var(--transition-fast);
+  border-bottom: 1px solid rgba(236, 227, 219, 0.4);
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-item:hover {
+  transform: translateX(6px);
+}
+
+.summary-title {
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 75%;
+}
+
+.summary-item:hover .summary-title {
+  color: var(--primary-hover);
+  font-weight: 600;
+}
+
+.summary-date {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.status-badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.status-badge.completed {
+  background-color: var(--primary-light);
+  color: var(--primary-hover);
+  border: 1px solid rgba(194, 125, 56, 0.2);
+}
+
+.status-badge.pending {
+  background-color: #f5f5f4;
+  color: #78716c;
+  border: 1px solid var(--border-light);
+}
+
+.summary-empty {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+/* Responsiveness */
+@media (max-width: 900px) {
+  .philosophy-grid,
+  .signature-grid,
+  .board-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .timetable-card {
+    padding: 32px 24px;
+  }
+  
+  .timetable-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .time-badge {
+    min-width: unset;
+  }
+}

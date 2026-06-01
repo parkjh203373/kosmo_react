@@ -1,0 +1,255 @@
+/* index.css - 'Pain de Mie' Breathtaking Premium Bakery Styling System */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+:root {
+  /* Brand Color Palette - Curated Warm HSL Bakery Gold & Warm White */
+  --primary-hue: 31;
+  --primary: hsl(var(--primary-hue), 64%, 48%);         /* Roasted Golden Crust */
+  --primary-hover: hsl(var(--primary-hue), 72%, 40%);   /* Rich Amber Honey */
+  --primary-light: hsl(var(--primary-hue), 60%, 94%);   /* Soft Butter Cream */
+  --secondary: hsl(var(--primary-hue), 40%, 97%);       /* Warm Flax Linen */
+  --accent: hsl(38, 92%, 50%);                          /* Pure Liquid Honey Gold */
+  --accent-glow: hsla(38, 92%, 50%, 0.15);
+  
+  /* Neutral Palette - Warm Espresso Tones */
+  --bg-main: radial-gradient(circle at top, #fbf9f6 0%, #f4eee3 100%);
+  --bg-card: #ffffff;
+  
+  --text-primary: hsl(24, 15%, 15%);    /* Dark Roasted Coffee */
+  --text-secondary: hsl(24, 10%, 40%);  /* Cocoa Brown */
+  --text-light: hsl(24, 8%, 62%);       /* Light Wheat Powder */
+  --text-white: #ffffff;
+  
+  /* Borders and Dividers */
+  --border-light: hsl(24, 20%, 90%);
+  --border-focus: var(--primary);
+  
+  /* Premium Soft Shadow Depths */
+  --shadow-sm: 0 4px 20px -2px rgba(43, 37, 32, 0.03);
+  --shadow-md: 0 12px 30px -4px rgba(43, 37, 32, 0.06);
+  --shadow-lg: 0 24px 60px -8px rgba(43, 37, 32, 0.12);
+  --shadow-glow: 0 0 25px rgba(194, 125, 56, 0.25);
+  --shadow-glass: 0 8px 32px 0 rgba(43, 37, 32, 0.03);
+
+  /* Fonts */
+  --font-display: 'Outfit', 'Noto Sans KR', sans-serif;
+  --font-sans: 'Noto Sans KR', 'Outfit', sans-serif;
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-full: 9999px;
+  
+  /* Smooth Cubic Bezier Transition */
+  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-main);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.7;
+  letter-spacing: -0.2px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+/* Reusable Button Style */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Premium Button Shine Animation */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s;
+  opacity: 0;
+}
+
+.btn:hover::after {
+  left: 125%;
+  opacity: 1;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  color: var(--text-white);
+  box-shadow: 0 4px 15px -3px hsla(var(--primary-hue), 64%, 48%, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px -4px hsla(var(--primary-hue), 64%, 48%, 0.4), var(--shadow-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--primary-light);
+  color: var(--primary-hover);
+  border: 1px solid hsla(var(--primary-hue), 64%, 48%, 0.1);
+}
+
+.btn-secondary:hover {
+  background-color: hsl(var(--primary-hue), 60%, 90%);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-card);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Reusable Form Field Card Style */
+.form-group {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 20px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--text-primary);
+  transition: var(--transition-fast);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(194, 125, 56, 0.15), var(--shadow-sm);
+}
+
+/* Grid & Layout Utilities */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section-padding {
+  padding: 100px 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 60px 0;
+  }
+}
+
+/* Scrollbar Customize */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-light);
+  border-radius: var(--radius-full);
+  border: 2px solid #fbf9f6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Premium Card Hover Lift Utility */
+.hover-lift {
+  transition: var(--transition);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
